@@ -51,93 +51,9 @@ COL_OVP = "#2bff88"   # HIJAU  -> OVP / SOC 100%
 COL_TMP = "#ffb454"   # AMBER  -> suhu
 AMBER = "#ffb800"     # peringatan verifikasi Vpack
 REQUIRE_FULL_HEADER = True   # True: header harus memuat 23 cell + STRING_VOLT + kapasitas + CTemp
-CAP_MIN_AH = 0.0001    # batas bawah mutlak kapasitas (Ah) agar step dianggap charge/discharge
-CAP_REL_MIN = 0.0005   # ... dan minimal 0,5% dari kapasitas step terbesar di file (abaikan noise/istirahat)
+CAP_MIN_AH = 0.000001    # batas bawah mutlak kapasitas (Ah) agar step dianggap charge/discharge
+CAP_REL_MIN = 0.000005   # ... dan minimal 0,5% dari kapasitas step terbesar di file (abaikan noise/istirahat)
 
-# Ikon aplikasi tertanam (cadangan bila icon.ico tidak ikut terbundel)
-ICON_PNG_B64 = (
-    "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"
-    "+L979NWPaLpXTwAAAABJRU5ErkJggg=="
-)
 
 # =====================================================================
 #  CORE (tanpa GUI) - parsing file dan filter UVP/OVP
@@ -909,7 +825,7 @@ def run_gui():
             specs = (("CAPACITY CHARGE", COL_OVP),
                      ("CAPACITY DISCHARGE", COL_UVP),
                      ("CHARGING TEMP", COL_TMP),
-                     ("DISCHARGE TEMP", COL_TMP))
+                     ("DISCHARGING TEMP", COL_TMP))
             self.ct_val, self.ct_sub = [], []
             for i, (t, c) in enumerate(specs):
                 f, v, s = self.card_sub(pn, t, c)
@@ -1571,11 +1487,6 @@ def run_gui():
     try:
         root.iconbitmap(resource_path("icon.ico"))
     except Exception:
-        try:   # cadangan: ikon tertanam di dalam kode
-            _img = tk.PhotoImage(data=ICON_PNG_B64)
-            root.iconphoto(True, _img)
-            root._icon_ref = _img
-        except Exception:
             pass
     App(root)
     root.mainloop()
